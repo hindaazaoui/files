@@ -1,0 +1,367 @@
+<?php
+// Configuration
+$siteName = "Votre Entreprise";
+$siteUrl = "https://votresite.com";
+$logoUrl = "https://via.placeholder.com/200x60?text=LOGO";
+$year = date('Y');
+
+// Contenu de la newsletter (vous pouvez le modifier ou le récupérer depuis une base de données)
+$subject = "Votre Newsletter Mensuelle";
+$preheader = "Découvrez nos dernières actualités et offres exclusives";
+$headerTitle = "Newsletter " . date('F Y');
+
+$articles = [
+    [
+        'title' => 'Article Principal',
+        'image' => 'https://via.placeholder.com/600x300?text=Article+1',
+        'excerpt' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+        'link' => '#'
+    ],
+    [
+        'title' => 'Nouveautés',
+        'image' => 'https://via.placeholder.com/280x200?text=Article+2',
+        'excerpt' => 'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+        'link' => '#'
+    ],
+    [
+        'title' => 'Conseils & Astuces',
+        'image' => 'https://via.placeholder.com/280x200?text=Article+3',
+        'excerpt' => 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.',
+        'link' => '#'
+    ]
+];
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title><?php echo $subject; ?></title>
+    <style>
+        /* Reset CSS pour les clients email */
+        body, table, td, a {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        table, td {
+            mso-table-lspace: 0pt;
+            mso-table-rspace: 0pt;
+        }
+        img {
+            -ms-interpolation-mode: bicubic;
+            border: 0;
+            height: auto;
+            line-height: 100%;
+            outline: none;
+            text-decoration: none;
+        }
+        
+        /* Styles généraux */
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+        }
+        
+        /* Container principal */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .header img {
+            max-width: 200px;
+            height: auto;
+        }
+        
+        .header h1 {
+            color: #ffffff;
+            margin: 20px 0 0 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        /* Preheader */
+        .preheader {
+            display: none;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        
+        /* Content */
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .intro {
+            color: #333333;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        /* Article principal */
+        .main-article {
+            margin-bottom: 40px;
+        }
+        
+        .main-article img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+        
+        .main-article h2 {
+            color: #333333;
+            font-size: 24px;
+            margin: 20px 0 15px 0;
+        }
+        
+        .main-article p {
+            color: #666666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        /* Bouton CTA */
+        .cta-button {
+            display: inline-block;
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* Articles secondaires */
+        .secondary-articles {
+            margin-top: 40px;
+        }
+        
+        .article-row {
+            margin-bottom: 30px;
+        }
+        
+        .article-card {
+            display: inline-block;
+            width: 48%;
+            vertical-align: top;
+            margin-right: 3%;
+        }
+        
+        .article-card:last-child {
+            margin-right: 0;
+        }
+        
+        .article-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .article-card h3 {
+            color: #333333;
+            font-size: 18px;
+            margin: 15px 0 10px 0;
+        }
+        
+        .article-card p {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .read-more {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .read-more:hover {
+            text-decoration: underline;
+        }
+        
+        /* Divider */
+        .divider {
+            border: 0;
+            border-top: 2px solid #e0e0e0;
+            margin: 40px 0;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #333333;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .footer p {
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .content {
+                padding: 20px 15px !important;
+            }
+            
+            .header h1 {
+                font-size: 24px !important;
+            }
+            
+            .article-card {
+                display: block !important;
+                width: 100% !important;
+                margin-right: 0 !important;
+                margin-bottom: 30px;
+            }
+            
+            .main-article h2 {
+                font-size: 20px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preheader (texte caché visible seulement dans l'aperçu email) -->
+    <div class="preheader">
+        <?php echo $preheader; ?>
+    </div>
+    
+    <!-- Container principal -->
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+        <tr>
+            <td align="center" style="padding: 20px 0; background-color: #f4f4f4;">
+                <table class="email-container" role="presentation" cellspacing="0" cellpadding="0" border="0" width="600">
+                    
+                    <!-- Header -->
+                    <tr>
+                        <td class="header">
+                            <img src="<?php echo $logoUrl; ?>" alt="<?php echo $siteName; ?>" width="200">
+                            <h1><?php echo $headerTitle; ?></h1>
+                        </td>
+                    </tr>
+                    
+                    <!-- Content -->
+                    <tr>
+                        <td class="content">
+                            
+                            <!-- Intro -->
+                            <p class="intro">
+                                Bonjour,<br><br>
+                                Nous sommes ravis de vous retrouver pour cette nouvelle édition de notre newsletter ! 
+                                Découvrez nos dernières actualités, conseils et offres spéciales.
+                            </p>
+                            
+                            <!-- Article principal -->
+                            <div class="main-article">
+                                <img src="<?php echo $articles[0]['image']; ?>" alt="<?php echo $articles[0]['title']; ?>">
+                                <h2><?php echo $articles[0]['title']; ?></h2>
+                                <p><?php echo $articles[0]['excerpt']; ?></p>
+                                <a href="<?php echo $articles[0]['link']; ?>" class="cta-button">Lire la suite →</a>
+                            </div>
+                            
+                            <hr class="divider">
+                            
+                            <!-- Articles secondaires -->
+                            <div class="secondary-articles">
+                                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                                    <tr>
+                                        <?php for($i = 1; $i < count($articles); $i++): ?>
+                                        <td class="article-card" style="width: 48%; <?php echo ($i % 2 == 0) ? '' : 'padding-right: 15px;'; ?>">
+                                            <img src="<?php echo $articles[$i]['image']; ?>" alt="<?php echo $articles[$i]['title']; ?>">
+                                            <h3><?php echo $articles[$i]['title']; ?></h3>
+                                            <p><?php echo $articles[$i]['excerpt']; ?></p>
+                                            <a href="<?php echo $articles[$i]['link']; ?>" class="read-more">Découvrir →</a>
+                                        </td>
+                                        <?php endfor; ?>
+                                    </tr>
+                                </table>
+                            </div>
+                            
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td class="footer">
+                            <div class="social-links">
+                                <a href="#" title="Facebook">📘</a>
+                                <a href="#" title="Twitter">🐦</a>
+                                <a href="#" title="Instagram">📷</a>
+                                <a href="#" title="LinkedIn">💼</a>
+                            </div>
+                            
+                            <p>
+                                <strong><?php echo $siteName; ?></strong><br>
+                                123 Rue Example, 75001 Paris, France<br>
+                                <a href="mailto:contact@votresite.com">contact@votresite.com</a>
+                            </p>
+                            
+                            <p style="font-size: 12px; color: #999999; margin-top: 20px;">
+                                Vous recevez cet email car vous êtes abonné à notre newsletter.<br>
+                                <a href="#" style="color: #999999;">Se désabonner</a> | 
+                                <a href="#" style="color: #999999;">Mettre à jour mes préférences</a>
+                            </p>
+                            
+                            <p style="font-size: 12px; color: #999999;">
+                                © <?php echo $year; ?> <?php echo $siteName; ?>. Tous droits réservés.
+                            </p>
+                        </td>
+                    </tr>
+                    
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
